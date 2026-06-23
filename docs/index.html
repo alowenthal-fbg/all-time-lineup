@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All-Time Lineup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">FANATICS</span>
+      <span class="brand-tag">COLLECT</span>
+    </div>
+    <div class="title-stack">
+      <h1>All-Time Lineup</h1>
+      <p class="subtitle" id="status-line">Pick 5 · One card per position</p>
+    </div>
+    <div class="streak" id="filled-display">Filled <span id="filled-num">0</span><span class="dim"> / 5</span></div>
+  </header>
+
+  <main id="game-root">
+    <section id="build-view">
+      <div class="court-wrap">
+        <svg class="court" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="600" height="380" rx="6" class="court-floor"/>
+          <rect x="0" y="0" width="600" height="380" class="court-line" fill="none"/>
+          <rect x="220" y="0" width="160" height="190" class="court-line" fill="none"/>
+          <circle cx="300" cy="190" r="60" class="court-line" fill="none"/>
+          <path d="M 90 0 A 240 240 0 0 1 510 0" class="court-line" fill="none"/>
+          <line x1="80" y1="0" x2="80" y2="140" class="court-line"/>
+          <line x1="520" y1="0" x2="520" y2="140" class="court-line"/>
+          <circle cx="300" cy="55" r="10" class="court-line" fill="none"/>
+          <line x1="280" y1="45" x2="320" y2="45" class="court-line"/>
+        </svg>
+
+        <button class="slot" data-pos="C"  style="left:48%; top:14%;"  type="button">
+          <span class="slot-pos">C</span>
+          <span class="slot-label">Center</span>
+        </button>
+        <button class="slot" data-pos="PF" style="left:22%; top:34%;"  type="button">
+          <span class="slot-pos">PF</span>
+          <span class="slot-label">Power Forward</span>
+        </button>
+        <button class="slot" data-pos="SF" style="left:74%; top:34%;"  type="button">
+          <span class="slot-pos">SF</span>
+          <span class="slot-label">Small Forward</span>
+        </button>
+        <button class="slot" data-pos="SG" style="left:30%; top:64%;"  type="button">
+          <span class="slot-pos">SG</span>
+          <span class="slot-label">Shooting Guard</span>
+        </button>
+        <button class="slot" data-pos="PG" style="left:60%; top:80%;"  type="button">
+          <span class="slot-pos">PG</span>
+          <span class="slot-label">Point Guard</span>
+        </button>
+      </div>
+
+      <div class="lineup-name-row">
+        <input id="lineup-name" type="text" maxlength="40" placeholder="Name your lineup…" />
+      </div>
+
+      <div class="cta-row">
+        <button id="save-btn" class="cta cta-primary" type="button" disabled>
+          <span id="save-label">Pick 5 cards to save</span>
+        </button>
+        <button id="reset-btn" class="cta cta-ghost" type="button">Clear lineup</button>
+      </div>
+
+      <p class="hint">Tap any spot to fill it from live <a href="https://www.fanaticscollect.com/marketplace?type=WEEKLY" target="_blank" rel="noopener">Fanatics Collect</a> auto inventory.</p>
+    </section>
+
+    <section id="saved-view" hidden>
+      <div class="saved-banner">
+        <h2 id="saved-title">Lineup saved.</h2>
+        <p id="saved-sub">We'll notify you when any of these cards has a new listing, price drop, or hits live auction on Collect.</p>
+      </div>
+
+      <div class="saved-grid" id="saved-grid"></div>
+
+      <div class="cta-row">
+        <a id="open-collect" class="cta cta-primary" href="https://www.fanaticscollect.com/marketplace?type=WEEKLY" target="_blank" rel="noopener">
+          Watchlist all 5 in Collect
+        </a>
+        <button id="share-btn" class="cta cta-secondary" type="button">Share my lineup</button>
+        <button id="edit-btn" class="cta cta-ghost" type="button">Edit lineup</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Picker drawer -->
+  <div id="picker-overlay" hidden>
+    <div class="picker-sheet" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+      <div class="picker-head">
+        <div>
+          <p class="picker-eyebrow" id="picker-eyebrow">Pick a Center</p>
+          <h3 class="picker-title" id="picker-title">Choose your starter</h3>
+        </div>
+        <button id="picker-close" class="picker-close" type="button" aria-label="Close picker">×</button>
+      </div>
+      <div class="picker-grid" id="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden>Saved.</div>
+
+  <footer>
+    <p>Prototype · Cards sourced live from <a href="https://www.fanaticscollect.com/marketplace?type=WEEKLY">Fanatics Collect Weekly Auctions</a> · Lineup is stored locally and never leaves this device</p>
+  </footer>
+
+  <script>window.ATL_CARDS_URL="cards.json";</script>
+  <script src="app.js"></script>
+</body>
+</html>
